@@ -9,8 +9,11 @@ application:
 services:
 	# Routing
 	routing.router:
-		class: Nette\Application\IRouter
+		class: Nette\Routing\Router
 		factory: App\Model\RouterFactory::createRouter
+
+	# Presenters
+	- App\Model\MicroPresenter
 
 	# Templates
 	latte.templateFactory: App\Model\TemplateFactory

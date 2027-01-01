@@ -11,7 +11,7 @@ use Nette\Application\Responses\RedirectResponse;
 use Nette\Application\Responses\TextResponse;
 use Nette\Application\Responses\VoidResponse;
 use Nette\Application\UI\Component;
-use Nette\Application\UI\ComponentReflection;
+use Nette\Application\UI\ParameterConverter;
 use Nette\Application\UI\Template;
 use Nette\DI\Container;
 use Nette\Http\IRequest as IHttpRequest;
@@ -59,6 +59,9 @@ final class MicroPresenter extends Component implements IPresenter
 	{
 		$this->request = $request;
 
+		// Forms in components are created during rendering, when it is too late to send cookie
+		Form::initialize();
+
 		if (
 			$this->httpRequest
 			&& $this->router
@@ -92,7 +95,7 @@ final class MicroPresenter extends Component implements IPresenter
 		$params['presenter'] = $this;
 
 		try {
-			$params = ComponentReflection::combineArgs($reflection, $params);
+			$params = ParameterConverter::toArguments($reflection, $params);
 		} catch (InvalidArgumentException $e) {
 			$this->error($e->getMessage());
 		}
@@ -130,7 +133,6 @@ final class MicroPresenter extends Component implements IPresenter
 		// Control renderer
 		$control = $this->getControlRenderer();
 		$template->control = $control;
-		$template->presenter = $control;
 		$template->getLatte()->addProvider('uiControl', $control);
 		$template->getLatte()->addProvider('uiPresenter', $control);
 
