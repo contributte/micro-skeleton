@@ -4,11 +4,20 @@ namespace App\Components\Contact;
 
 use App\Model\Form;
 use Nette\Application\UI\Control;
+use Nette\ComponentModel\IComponent;
 
 final class ContactControl extends Control
 {
 
-	protected function createComponentForm(): Form
+	/**
+	 * Method createComponentForm() can't be used, Nette requires presenter for it
+	 */
+	protected function createComponent(string $name): ?IComponent
+	{
+		return $name === 'form' ? $this->createForm() : parent::createComponent($name);
+	}
+
+	private function createForm(): Form
 	{
 		$form = new Form();
 		$form->setMethod('POST');

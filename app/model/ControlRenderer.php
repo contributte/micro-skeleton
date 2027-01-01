@@ -25,11 +25,10 @@ final class ControlRenderer extends Control
 		$this->mapping[$name] = $class;
 	}
 
-	/**
-	 * @param mixed[] $args
-	 */
-	public function link(string $destination, array $args = []): string
+	public function link(string $destination, mixed $args = []): string
 	{
+		$args = func_num_args() < 3 && is_array($args) ? $args : array_slice(func_get_args(), 1);
+
 		return $this->context->getByType(LinkGenerator::class)->link($destination, $args);
 	}
 

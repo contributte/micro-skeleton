@@ -11,7 +11,7 @@ class RouterFactory
 	{
 		$router = new RouteList();
 
-		$router[] = new PathRoute('<path=default>', function (MicroPresenter $presenter) {
+		$router->add(new PathRoute('<path=default>', function (MicroPresenter $presenter) {
 			$path = $presenter->getRequest()->getParameter('path');
 			$template = $presenter->createTemplate();
 
@@ -22,7 +22,7 @@ class RouterFactory
 			}
 
 			return $template;
-		});
+		}));
 
 		return $router;
 	}
